@@ -2868,7 +2868,9 @@ try_again:
 				continue;
 		}
 		if (key) {
-			zend_hash_add(output, key, &entry_tmp);
+			if (!zend_hash_add(output, key, &entry_tmp)) {
+				zval_ptr_dtor(&entry_tmp);
+			}
 			zend_string_release(key);
 		} else {
 			zend_hash_index_add(output, idx, &entry_tmp);

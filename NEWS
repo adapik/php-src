@@ -48,6 +48,8 @@ PHP                                                                        NEWS
 - MBString:
   . Fixed bug GH-26110 (mb_decode_mimeheader() with internal encoding UUENCODE
     returns a string with a wrong length). (lazerg, joemax-o360)
+  . Fixed memory leak in mb_convert_encoding() when array keys become equal after
+    conversion. (Alexander Danilov)
 
 - ODBC:
   . Fixed bug GH-26053 (Odbc\Result not freed when its last reference is
